@@ -1,5 +1,6 @@
 # cmake -S . -B ../build
 # cmake --build ../build --config Debug --target sudoku -j 10
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 cmake_minimum_required(VERSION 3.28)
 project(sudoku VERSION 0.1.0)
 
