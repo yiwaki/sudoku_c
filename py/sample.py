@@ -2,10 +2,43 @@ import sys
 import time
 
 import numpy as np
+from numpy.typing import NDArray
 
 from sudoku_c import __version__, check, solve
 
 print(f"sudoku_c ver.{__version__}")
+
+
+def print_sudoku(board: NDArray[np.uint16]) -> None:
+    HORIZONTAL_LINE = "+-----+-----+-----+"
+
+    for row in range(9):
+        # 3行ごとに横線を表示
+        if row % 3 == 0:
+            print(HORIZONTAL_LINE)
+
+        row_str = ""
+        for col in range(9):
+            # 3列ごとに縦線を表示
+            if col % 3 == 0:
+                row_str += "|"
+            else:
+                row_str += " "
+
+            # ブロック内の位置に応じてスペースを調整
+            if col == 0:
+                row_str += f"{board[row, col]}"
+            elif col % 3 == 2:
+                row_str += f"{board[row, col]}"
+            else:
+                row_str += f"{board[row, col]}"
+
+        row_str += "|"
+        print(row_str)
+
+    # 最後の横線を表示
+    print(HORIZONTAL_LINE)
+
 
 if len(sys.argv) == 1:
     print(f"usage: {sys.argv[0]} filename")
@@ -15,7 +48,7 @@ try:
     filepath = sys.argv[1]
     x = np.loadtxt(filepath, delimiter=",").astype(np.uint16)
     print("Problem:")
-    print(x)
+    print_sudoku(x)
 
     start = time.perf_counter()
 
@@ -25,7 +58,7 @@ try:
     elapsed = end - start
 
     print("Solution:")
-    print(y)
+    print_sudoku(y)
 
     print(f"elapsed time: {elapsed:.6f}")
 
