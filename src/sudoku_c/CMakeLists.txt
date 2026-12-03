@@ -2,7 +2,11 @@
 # cmake --build ../build --config Debug --target sudoku -j 10
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 cmake_minimum_required(VERSION 3.28)
-project(sudoku VERSION 0.1.0)
+if(DEFINED CMAKE_C_COMPILER AND NOT EXISTS "${CMAKE_C_COMPILER}")
+	unset(CMAKE_C_COMPILER CACHE)
+endif()
+
+project(sudoku VERSION 0.1.0 LANGUAGES C)
 
 include(CTest)
 enable_testing()
