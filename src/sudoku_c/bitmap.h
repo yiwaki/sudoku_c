@@ -2,7 +2,7 @@
 #define SUDOKU_C_BITMAP_H
 
 #define BITMAP_DIGIT (9)
-#define FULL_BIT (0b111111111)
+#define FULL_BIT (0x01FF)
 
 typedef unsigned short bitmap_t;
 
