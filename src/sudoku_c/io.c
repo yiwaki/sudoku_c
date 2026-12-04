@@ -3,7 +3,6 @@
 
 #include <ctype.h>
 #include <errno.h>
-#include <fileapi.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -85,7 +84,7 @@ bool read_matrix_csv(const char *filename, matrix_t *const matrix) {
     return valid;
 }
 
-void print_matrix(const matrix_t *const matrix) {
+void print_matrix(matrix_t *const matrix) {
     for (int i = 0; i < MATRIX_SIZE; i++) {
         if (i % 3 == 0) {
             printf(HORIZONTAL_LINE);
