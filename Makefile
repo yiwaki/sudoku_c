@@ -1,5 +1,5 @@
 .PHONY: all
-all: clean cmake develop test ctest sample run
+all: clean cmake develop ctest test run sample
 
 clean:
 ifeq ($(OS),Windows_NT)
@@ -28,14 +28,14 @@ endif
 develop:
 	uv run python setup.py build_ext --inplace
 
-test:
-	uv run pytest -v
-
 ctest:
 	ctest --test-dir build --output-on-failure
 
-sample:
-	uv run python py/sample.py data/evil_2.csv
+test:
+	uv run pytest -v
 
 run:
 	./build/sudoku
+
+sample:
+	uv run python py/sample.py data/evil_2.csv
