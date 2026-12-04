@@ -27,7 +27,7 @@ ext_modules = [
         ],
         include_dirs=[
             pybind11.get_include(),
-            "src",
+            "src/include",
         ],
         language="c++",
         extra_compile_args=extra_args,

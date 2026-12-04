@@ -23,6 +23,8 @@ add_executable(sudoku
   io.c
 )
 
+target_include_directories(sudoku PUBLIC ${PROJECT_SOURCE_DIR}/include)
+
 target_compile_features(sudoku PRIVATE c_std_11)
 
 target_compile_options(sudoku PRIVATE
