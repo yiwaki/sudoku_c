@@ -18,16 +18,16 @@ else:
 # すべてのCファイルをコンパイル対象に含める
 ext_modules = [
     Extension(
-        "sudoku_c.sudoku_c",
+        "sudoku_c",
         sources=[
-            "src/sudoku_c/bridge.cpp",
-            "src/sudoku_c/sudoku.c",
-            "src/sudoku_c/matrix.c",
-            "src/sudoku_c/bitmap.c",
+            "src/bridge.cpp",
+            "src/sudoku.c",
+            "src/matrix.c",
+            "src/bitmap.c",
         ],
         include_dirs=[
             pybind11.get_include(),
-            "src/sudoku_c",
+            "src",
         ],
         language="c++",
         extra_compile_args=extra_args,

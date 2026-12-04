@@ -3,9 +3,9 @@ all: cmake develop ctest test
 
 cmake:
 ifeq ($(OS),Windows_NT)
-	cmake -S src/sudoku_c -B build -G "MinGW Makefiles"
+	cmake -S src -B build -G "MinGW Makefiles"
 else
-	cmake -S src/sudoku_c -B build
+	cmake -S src -B build
 endif
 	cmake --build build --config Release --target sudoku -j 12
 
@@ -32,5 +32,5 @@ else
 	rm -Rf build
 	rm -Rf dist
 	rm -Rf src/sudoku_c.egg-info/
-	rm src/sudoku_c/sudoku_c.cpython-*.so
+	rm src/sudoku_c.cpython-*.so
 endif

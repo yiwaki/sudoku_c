@@ -63,6 +63,7 @@ py::array_t<uint16_t> py_solve(py::array_t<uint16_t> input_matrix) {
 
 PYBIND11_MODULE(sudoku_c, m) {
     m.doc() = "Sudoku solver C extension";
+    m.attr("__version__") = "0.1.0";
     m.def("check", &py_check, "Check if the result is valid");
     m.def("solve", &py_solve, "Solve the sudoku puzzle");
 }
