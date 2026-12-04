@@ -4,9 +4,8 @@ ifeq ($(OS),Windows_NT)
 else
 	cmake -S src/sudoku_c -B build
 endif
-	cmake --build build --config Debug --target sudoku -j 12
+	cmake --build build --config Release --target sudoku -j 12
 	uv run python setup.py build_ext --inplace
-	uv run pytest -v
 
 clean:
 ifeq ($(OS),Windows_NT)
@@ -23,6 +22,10 @@ else
 	rm -Rf src/sudoku_c.egg-info/
 	rm src/sudoku_c/sudoku_c.cpython-*-x86_64-linux-gnu.so
 endif
+
+test:
+	ctest --test-dir build --output-on-failure
+	uv run pytest -v
 
 sample:
 	uv run python py/sample.py data/evil_2.csv
