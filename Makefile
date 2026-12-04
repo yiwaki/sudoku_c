@@ -1,4 +1,6 @@
 develop:
+	cmake -S src/sudoku_c -B build -G "MinGW Makefiles"
+	cmake --build build --config Debug --target sudoku -j 12
 	uv run python setup.py build_ext --inplace
 	uv run pytest -v
 
@@ -22,3 +24,6 @@ endif
 
 sample:
 	uv run python py/sample.py data/evil_2.csv
+
+run:
+	./build/sudoku
