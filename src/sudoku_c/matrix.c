@@ -91,7 +91,7 @@ void int_to_bitmap(matrix_t *const matrix) {
 void bitmap_to_int(matrix_t *const matrix) {
     for (int row = 0; row < MATRIX_SIZE; row++) {
         for (int col = 0; col < MATRIX_SIZE; col++) {
-            (*matrix)[row][col] = log2((*matrix)[row][col]) + 1;
+            (*matrix)[row][col] = (int)(log2((*matrix)[row][col]) + 1);
         }
     }
 }
