@@ -20,6 +20,7 @@ add_executable(sudoku
   sudoku.c
   bitmap.c
   matrix.c
+  io.c
 )
 
 target_compile_features(sudoku PRIVATE c_std_11)
@@ -30,7 +31,7 @@ target_compile_options(sudoku PRIVATE
 
 target_link_libraries(sudoku PRIVATE m)
 
-add_test(NAME bf_test COMMAND sudoku CONFIGULATIONS Debug)
+add_test(NAME bf_test COMMAND sudoku ../data/easy.csv)
 
 install(TARGETS sudoku
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}

@@ -7,6 +7,8 @@
 #include "matrix.h"
 
 bool check(matrix_t *const x) {
+    int_to_bitmap(x);
+
     for (int block_type = ROW; block_type < BLOCK_TYPE_CNT; block_type++) {
         for (int block_no = 0; block_no < MATRIX_SIZE; block_no++) {
             int row_range[2], col_range[2];
@@ -14,14 +16,17 @@ bool check(matrix_t *const x) {
 
             bitmap_t bmp = 0;
             for (int row_no = row_range[0]; row_no < row_range[1]; row_no++) {
-                for (int col_no = col_range[0]; col_no < col_range[1]; col_no++) {
+                for (int col_no = col_range[0]; col_no < col_range[1];
+                     col_no++) {
                     bmp |= (*x)[row_no][col_no];
 
-                    if (popcount((*x)[row_no][col_no]) > 1) return false;
+                    if (popcount((*x)[row_no][col_no]) > 1)
+                        return false;
                 }
             }
 
-            if (bmp != FULL_BIT) return false;
+            if (bmp != FULL_BIT)
+                return false;
         }
     }
 
@@ -42,13 +47,15 @@ bool _check_bitmap_by_addr(matrix_t *const x, const address_t *const addr) {
             }
         }
 
-        if (bmp != FULL_BIT) return false;
+        if (bmp != FULL_BIT)
+            return false;
     }
 
     return true;
 }
 
-bool _pruned_by_pivot(matrix_t *const x, const address_t *const pivot, const bitmap_t bit) {
+bool _pruned_by_pivot(matrix_t *const x, const address_t *const pivot,
+                      const bitmap_t bit) {
     for (int block_type = ROW; block_type < BLOCK_TYPE_CNT; block_type++) {
         int block_no = addr_to_block_no(block_type, pivot);
 
@@ -64,7 +71,8 @@ bool _pruned_by_pivot(matrix_t *const x, const address_t *const pivot, const bit
 
                 (*x)[row_no][col_no] &= (~bit);
 
-                if ((*x)[row_no][col_no] == 0) return false;
+                if ((*x)[row_no][col_no] == 0)
+                    return false;
             }
         }
     }
@@ -72,7 +80,7 @@ bool _pruned_by_pivot(matrix_t *const x, const address_t *const pivot, const bit
     return _check_bitmap_by_addr(x, pivot);
 }
 
-bool solve(matrix_t *const x, int cell_no, matrix_t *const y) {
+bool _sudoku_solver(matrix_t *const x, int cell_no, matrix_t *const y) {
     if (cell_no >= MATRIX_SIZE * MATRIX_SIZE) {
         memcpy(y, x, sizeof(matrix_t));
         return true;
@@ -87,14 +95,22 @@ bool solve(matrix_t *const x, int cell_no, matrix_t *const y) {
 
     for (int i = 0; i < bit_cnt; i++) {
         memcpy(y, x, sizeof(matrix_t));
-        if (!_pruned_by_pivot(y, &addr, bits[i])) continue;
+        if (!_pruned_by_pivot(y, &addr, bits[i]))
+            continue;
 
         matrix_t work;
-        if (solve(y, cell_no + 1, &work)) {
+        if (_sudoku_solver(y, cell_no + 1, &work)) {
             memcpy(y, work, sizeof(matrix_t));
             return true;
         }
     }
 
     return false;
+}
+
+bool solve(matrix_t *const x, matrix_t *const y) {
+    int_to_bitmap(x);
+    bool result = _sudoku_solver(x, 0, y);
+    bitmap_to_int(y);
+    return result;
 }

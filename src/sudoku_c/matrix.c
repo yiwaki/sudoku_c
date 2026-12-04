@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include <math.h>
 
 // Matrix of                     Block No. of each block type
 // Cell No.                      Row          Column       Square
@@ -33,7 +34,8 @@ int addr_to_block_no(const block_t block_type, const address_t *const addr) {
         break;
 
     case SQUARE:
-        block_no = addr->row / SQUARE_SIZE * SQUARE_SIZE + addr->col / SQUARE_SIZE;
+        block_no =
+            addr->row / SQUARE_SIZE * SQUARE_SIZE + addr->col / SQUARE_SIZE;
         break;
 
     default:
@@ -44,7 +46,8 @@ int addr_to_block_no(const block_t block_type, const address_t *const addr) {
     return block_no;
 }
 
-void block_range(const block_t block_type, const int block_no, int row_range[2], int col_range[2]) {
+void block_range(const block_t block_type, const int block_no, int row_range[2],
+                 int col_range[2]) {
     switch (block_type) {
     case ROW:
         row_range[0] = block_no;
@@ -70,5 +73,25 @@ void block_range(const block_t block_type, const int block_no, int row_range[2],
     default:
         // noop
         break;
+    }
+}
+
+void int_to_bitmap(matrix_t *const matrix) {
+    for (int row = 0; row < MATRIX_SIZE; row++) {
+        for (int col = 0; col < MATRIX_SIZE; col++) {
+            if ((*matrix)[row][col] == 0) {
+                (*matrix)[row][col] = FULL_BIT;
+            } else {
+                (*matrix)[row][col] = 1 << ((*matrix)[row][col] - 1);
+            }
+        }
+    }
+}
+
+void bitmap_to_int(matrix_t *const matrix) {
+    for (int row = 0; row < MATRIX_SIZE; row++) {
+        for (int col = 0; col < MATRIX_SIZE; col++) {
+            (*matrix)[row][col] = log2((*matrix)[row][col]) + 1;
+        }
     }
 }

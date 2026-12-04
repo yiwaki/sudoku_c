@@ -1,64 +1,36 @@
+#include "io.h"
+#include "matrix.h"
 #include "sudoku.h"
-#include "bitmap.h"
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 #include <sys/time.h>
 
-int main(void) {
-    // matrix_t x = {
-    //     {511, 511,   8, 511,  16, 511, 511, 511,   1},
-    //     {511, 511,  32, 511, 511, 511, 511,   4, 511},
-    //     { 16,   4, 511,  64, 511, 511, 511, 511, 128},
-    //     {  1,   2, 511, 511,  32, 511, 511, 128, 511},
-    //     {511, 511,   4, 511, 511, 511, 511, 511, 511},
-    //     {511, 511, 511, 511, 511, 256, 511, 511,  64},
-    //     {  8, 511, 511, 511, 511, 511, 511, 511, 511},
-    //     {128,  16, 511, 511,   1, 511, 511,   2, 511},
-    //     {511, 511, 511,  32, 511, 511,   1, 511, 511}
-    // };
-    matrix_t x = {
-        {0, 0, 4, 0, 5, 0, 0, 0, 1},
-        {0, 0, 6, 0, 0, 0, 0, 3, 0},
-        {5, 3, 0, 7, 0, 0, 0, 0, 8},
-        {1, 2, 0, 0, 6, 0, 0, 8, 0},
-        {0, 0, 3, 0, 0, 0, 0, 0, 0},
-        {0, 0, 0, 0, 0, 9, 0, 0, 7},
-        {4, 0, 0, 0, 0, 0, 0, 0, 0},
-        {8, 5, 0, 0, 1, 0, 0, 2, 0},
-        {0, 0, 0, 6, 0, 0, 1, 0, 0},
-    };
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s <csv-file>\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    matrix_t x;
+    if (!read_matrix_csv(argv[1], &x)) {
+        fprintf(stderr, "Failed to read Sudoku CSV: %s\n", argv[1]);
+        return EXIT_FAILURE;
+    }
 
     printf("Problem:\n");
-    for (int i = 0; i < MATRIX_SIZE; i++) {
-        for (int j = 0; j < MATRIX_SIZE; j++) {
-            printf("%u ", x[i][j]);
-            if (x[i][j] == 0) {
-                x[i][j] = FULL_BIT;
-            }
-            else {
-                x[i][j] = 1 << (x[i][j] - 1);
-            }
-        }
-        printf("\n");
-    }
+    print_matrix(&x);
 
     struct timeval start, end;
     gettimeofday(&start, 0);
 
     matrix_t y;
-    solve(&x, 0, &y);
+    solve(&x, &y);
 
     gettimeofday(&end, 0);
 
     printf("Solution:\n");
-    for (int row = 0; row < MATRIX_SIZE; row++) {
-        for (int col = 0; col < MATRIX_SIZE; col++) {
-            printf("%1.0f ", log2(y[row][col]) + 1);
-        }
-        printf("\n");
-    }
+    print_matrix(&y);
 
     printf("elapsed time: %f\n", (end.tv_usec - start.tv_usec) * 1E-9);
 

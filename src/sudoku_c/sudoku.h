@@ -4,6 +4,6 @@
 #include "matrix.h"
 
 bool check(matrix_t *const x);
-bool solve(matrix_t *const x, int cell_no, matrix_t *const y);
+bool solve(matrix_t *const x, matrix_t *const y);
 
 #endif // SUDOKU_C_SUDOKU_H
