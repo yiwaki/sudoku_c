@@ -30,7 +30,5 @@ ifeq ($(OS),Windows_NT)
 	if exist src\sudoku_c.cp*-win_amd64.pyd del /q src\sudoku_c.cp*-win_amd64.pyd
 else
 	rm -Rf build
-	rm -Rf dist
-	rm -Rf src/sudoku_c.egg-info/
 	rm src/sudoku_c.cpython-*.so
 endif
