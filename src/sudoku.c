@@ -33,7 +33,7 @@ bool check(matrix_t *const x) {
     return true;
 }
 
-bool _check_bitmap_by_addr(matrix_t *const x, const address_t *const addr) {
+bool check_bitmap_by_addr(matrix_t *const x, const address_t *const addr) {
     for (int block_type = ROW; block_type < BLOCK_TYPE_CNT; block_type++) {
         block_t block_no = addr_to_block_no(block_type, addr);
 
@@ -54,8 +54,8 @@ bool _check_bitmap_by_addr(matrix_t *const x, const address_t *const addr) {
     return true;
 }
 
-bool _pruned_by_pivot(matrix_t *const x, const address_t *const pivot,
-                      const bitmap_t bit) {
+bool prune_in_blocks_including(matrix_t *const x, const address_t *const pivot,
+                               const bitmap_t bit) {
     for (int block_type = ROW; block_type < BLOCK_TYPE_CNT; block_type++) {
         int block_no = addr_to_block_no(block_type, pivot);
 
@@ -77,10 +77,10 @@ bool _pruned_by_pivot(matrix_t *const x, const address_t *const pivot,
         }
     }
 
-    return _check_bitmap_by_addr(x, pivot);
+    return check_bitmap_by_addr(x, pivot);
 }
 
-bool _sudoku_solver(matrix_t *const x, int cell_no, matrix_t *const y) {
+bool sudoku_solver(matrix_t *const x, int cell_no, matrix_t *const y) {
     if (cell_no >= MATRIX_SIZE * MATRIX_SIZE) {
         memcpy(y, x, sizeof(matrix_t));
         return true;
@@ -95,11 +95,11 @@ bool _sudoku_solver(matrix_t *const x, int cell_no, matrix_t *const y) {
 
     for (int i = 0; i < bit_cnt; i++) {
         memcpy(y, x, sizeof(matrix_t));
-        if (!_pruned_by_pivot(y, &addr, bits[i]))
+        if (!prune_in_blocks_including(y, &addr, bits[i]))
             continue;
 
         matrix_t work;
-        if (_sudoku_solver(y, cell_no + 1, &work)) {
+        if (sudoku_solver(y, cell_no + 1, &work)) {
             memcpy(y, work, sizeof(matrix_t));
             return true;
         }
@@ -110,7 +110,7 @@ bool _sudoku_solver(matrix_t *const x, int cell_no, matrix_t *const y) {
 
 bool solve(matrix_t *const x, matrix_t *const y) {
     int_to_bitmap(x);
-    bool result = _sudoku_solver(x, 0, y);
+    bool result = sudoku_solver(x, 0, y);
     bitmap_to_int(y);
     return result;
 }

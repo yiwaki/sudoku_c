@@ -26,8 +26,8 @@ sample:
 
 clean:
 ifeq ($(OS),Windows_NT)
-	rmdir /s /q build
-	del /q src\sudoku_c\sudoku_c.cp*-win_amd64.pyd
+	if exist build rmdir /s /q build
+	if exist src\sudoku_c.cp*-win_amd64.pyd del /q src\sudoku_c.cp*-win_amd64.pyd
 else
 	rm -Rf build
 	rm -Rf dist

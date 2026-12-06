@@ -1,0 +1,7 @@
+If:
+  PathMatch: .*lib\.c
+
+CompileFlags:
+  Add:
+    - -IC:/Users/yas/AppData/Roaming/uv/python/cpython-3.13.12-windows-x86_64-none/include
+    - -IC:/Users/yas/Projects/sudoku_c/.venv/Lib/site-packages/numpy/_core/include
