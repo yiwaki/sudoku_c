@@ -10,7 +10,14 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "y.iwaki", email = "yasushi.iwaki@gmail.com" }]
-dependencies = ["numpy>=2.2.6", "pybind11>=3.0.4"]
+dependencies = [
+    "ipykernel>=7.3.0",
+    "jupyterlab-code-formatter>=3.1.0",
+    "nbstripout>=0.9.2",
+    "notebook>=7.6.6",
+    "numpy>=2.2.6",
+    "pybind11>=3.0.4",
+]
 
 [dependency-groups]
 dev = [

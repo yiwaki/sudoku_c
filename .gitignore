@@ -70,6 +70,9 @@ docs/_build/
 # Pyenv
 .python-version
 
+# Jupyter Checkpoints
+.ipynb_checkpoints/
+
 # misc caches
 .mypy_cache/
 .ruff_cache/
