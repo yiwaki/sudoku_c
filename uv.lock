@@ -1060,6 +1060,15 @@ wheels = [
 ]
 
 [[package]]
+name = "jupyterlab-language-pack-ja-jp"
+version = "4.5.post3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/38/76/239770a7abd3b4147a88d05501a7c627f36e9ffa37d609cf1849b71e2112/jupyterlab_language_pack_ja_jp-4.5.post3.tar.gz", hash = "sha256:2d7afb2dd55789c9ba61a9d87efcadcf86dcb3a05970b2004ed0aa8e78540ce7", size = 130605, upload-time = "2026-04-13T15:14:55.514Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/43/c0/2fc053dc32469bb1b7aadeca9dd311911abb240ebf2506e51d18de257d6b/jupyterlab_language_pack_ja_jp-4.5.post3-py2.py3-none-any.whl", hash = "sha256:f3fe9d9228f79fa5b289bb271564e106b75c21be79e7874a658ad2aa50901299", size = 112408, upload-time = "2026-04-13T15:14:18.99Z" },
+]
+
+[[package]]
 name = "jupyterlab-pygments"
 version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2488,6 +2497,7 @@ dependencies = [
     { name = "ipykernel", version = "7.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "ipykernel", version = "7.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "jupyterlab-code-formatter" },
+    { name = "jupyterlab-language-pack-ja-jp" },
     { name = "nbstripout" },
     { name = "notebook" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -2510,6 +2520,7 @@ dev = [
 requires-dist = [
     { name = "ipykernel", specifier = ">=7.3.0" },
     { name = "jupyterlab-code-formatter", specifier = ">=3.1.0" },
+    { name = "jupyterlab-language-pack-ja-jp", specifier = ">=4.5.post3" },
     { name = "nbstripout", specifier = ">=0.9.2" },
     { name = "notebook", specifier = ">=7.6.6" },
     { name = "numpy", specifier = ">=2.2.6" },
