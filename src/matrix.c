@@ -1,5 +1,4 @@
 #include "matrix.h"
-#include <math.h>
 
 // Matrix of                     Block No. of each block type
 // Cell No.                      Row          Column       Square
@@ -17,73 +16,55 @@
 //
 // Address on Matrix: (Row, Column)
 
-void cell_no_to_addr(const int cell_no, address_t *const addr) {
-    addr->row = cell_no / MATRIX_SIZE;
-    addr->col = cell_no % MATRIX_SIZE;
+address_t cell_no_to_addr(int cell_no) {
+    return (address_t){.row = cell_no / MATRIX_SIZE,
+                       .col = cell_no % MATRIX_SIZE};
 }
 
-int addr_to_block_no(const block_t block_type, const address_t *const addr) {
-    int block_no;
+int addr_to_block_no(block_t block_type, address_t addr) {
     switch (block_type) {
     case ROW:
-        block_no = addr->row;
-        break;
-
+        return addr.row;
     case COLUMN:
-        block_no = addr->col;
-        break;
-
+        return addr.col;
     case SQUARE:
-        block_no =
-            addr->row / SQUARE_SIZE * SQUARE_SIZE + addr->col / SQUARE_SIZE;
-        break;
-
+        return addr.row / SQUARE_SIZE * SQUARE_SIZE + addr.col / SQUARE_SIZE;
     default:
-        block_no = -1;
-        break;
+        return -1;
     }
-
-    return block_no;
 }
 
-void block_range(const block_t block_type, const int block_no, int row_range[2],
-                 int col_range[2]) {
+range_t block_range(block_t block_type, int block_no) {
     switch (block_type) {
     case ROW:
-        row_range[0] = block_no;
-        row_range[1] = row_range[0] + 1;
-        col_range[0] = 0;
-        col_range[1] = MATRIX_SIZE;
-        break;
-
+        return (range_t){block_no, block_no + 1, 0, MATRIX_SIZE};
     case COLUMN:
-        row_range[0] = 0;
-        row_range[1] = MATRIX_SIZE;
-        col_range[0] = block_no;
-        col_range[1] = col_range[0] + 1;
-        break;
-
-    case SQUARE:
-        row_range[0] = block_no / SQUARE_SIZE * SQUARE_SIZE;
-        row_range[1] = row_range[0] + SQUARE_SIZE;
-        col_range[0] = block_no % SQUARE_SIZE * SQUARE_SIZE;
-        col_range[1] = col_range[0] + SQUARE_SIZE;
-        break;
-
-    default:
-        // noop
-        break;
+        return (range_t){0, MATRIX_SIZE, block_no, block_no + 1};
+    case SQUARE: {
+        int row = block_no / SQUARE_SIZE * SQUARE_SIZE;
+        int col = block_no % SQUARE_SIZE * SQUARE_SIZE;
+        return (range_t){row, row + SQUARE_SIZE, col, col + SQUARE_SIZE};
     }
+    default:
+        return (range_t){0, 0, 0, 0};
+    }
+}
+
+bitmap_t block_union(matrix_t *const matrix, block_t block_type, int block_no) {
+    range_t r = block_range(block_type, block_no);
+    bitmap_t bits = 0;
+    for (int row = r.row_begin; row < r.row_end; row++) {
+        for (int col = r.col_begin; col < r.col_end; col++) {
+            bits |= (*matrix)[row][col];
+        }
+    }
+    return bits;
 }
 
 void int_to_bitmap(matrix_t *const matrix) {
     for (int row = 0; row < MATRIX_SIZE; row++) {
         for (int col = 0; col < MATRIX_SIZE; col++) {
-            if ((*matrix)[row][col] == 0) {
-                (*matrix)[row][col] = FULL_BIT;
-            } else {
-                (*matrix)[row][col] = 1 << ((*matrix)[row][col] - 1);
-            }
+            (*matrix)[row][col] = digit_to_bitmap((*matrix)[row][col]);
         }
     }
 }
@@ -91,7 +72,8 @@ void int_to_bitmap(matrix_t *const matrix) {
 void bitmap_to_int(matrix_t *const matrix) {
     for (int row = 0; row < MATRIX_SIZE; row++) {
         for (int col = 0; col < MATRIX_SIZE; col++) {
-            (*matrix)[row][col] = (int)(log2((*matrix)[row][col]) + 1);
+            (*matrix)[row][col] =
+                (bitmap_t)bitmap_to_digit((*matrix)[row][col]);
         }
     }
 }

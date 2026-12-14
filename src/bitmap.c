@@ -1,28 +1,34 @@
 #include "bitmap.h"
 
-#include <string.h>
-
-void split_single_bit(const bitmap_t bit, int *const cnt, bitmap_t bits[BITMAP_DIGIT]) {
-    memset(bits, 0, sizeof(bitmap_t) * BITMAP_DIGIT);
-
-    *cnt = 0;
-    for (int i = 0; i < BITMAP_DIGIT; i++) {
-        bitmap_t target_bit = 1 << i;
-        if (bit & target_bit) {
-            bits[*cnt] = target_bit;
-            (*cnt)++;
-        }
+int popcount(bitmap_t bits) {
+    int cnt = 0;
+    while (bits) {
+        bits &= (bitmap_t)(bits - 1);
+        cnt++;
     }
+    return cnt;
 }
 
-int popcount(const bitmap_t bit) {
-    int cnt = 0;
-    for (int i = 0; i < BITMAP_DIGIT; i++) {
-        bitmap_t target_bit = 1 << i;
-        if (bit & target_bit) {
-            cnt++;
-        }
-    }
+bool is_single_bit(bitmap_t bits) {
+    return bits != 0 && (bits & (bitmap_t)(bits - 1)) == 0;
+}
 
-    return cnt;
+bitmap_t lowest_bit(bitmap_t bits) { return (bitmap_t)(bits & (~bits + 1)); }
+
+bitmap_t digit_to_bitmap(unsigned digit) {
+    if (digit == 0 || digit > BITMAP_DIGIT) {
+        return FULL_BIT;
+    }
+    return (bitmap_t)(1u << (digit - 1));
+}
+
+unsigned bitmap_to_digit(bitmap_t bits) {
+    if (!is_single_bit(bits)) {
+        return 0;
+    }
+    unsigned digit = 1;
+    while (bits >>= 1) {
+        digit++;
+    }
+    return digit;
 }
