@@ -4,7 +4,13 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/time.h>
+#include <time.h>
+
+static double now_sec(void) {
+    struct timespec ts;
+    timespec_get(&ts, TIME_UTC);
+    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+}
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
@@ -21,18 +27,19 @@ int main(int argc, char *argv[]) {
     printf("Problem:\n");
     print_matrix(&x);
 
-    struct timeval start, end;
-    gettimeofday(&start, 0);
-
+    double start = now_sec();
     matrix_t y;
-    solve(&x, &y);
+    bool solved = solve(&x, &y);
+    double elapsed = now_sec() - start;
 
-    gettimeofday(&end, 0);
+    if (!solved) {
+        fprintf(stderr, "No solution found\n");
+        return EXIT_FAILURE;
+    }
 
     printf("Solution:\n");
     print_matrix(&y);
-
-    printf("elapsed time: %f\n", (end.tv_usec - start.tv_usec) * 1E-9);
+    printf("elapsed time: %f\n", elapsed);
 
     return EXIT_SUCCESS;
 }

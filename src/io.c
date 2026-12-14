@@ -9,13 +9,18 @@
 
 #define HORIZONTAL_LINE "+-----+-----+-----+\n"
 
-static bool parse_csv_row(char *line, bitmap_t row[MATRIX_SIZE]) {
-    char *position = line;
+static const char *skip_space(const char *p) {
+    while (isspace((unsigned char)*p)) {
+        p++;
+    }
+    return p;
+}
+
+static bool parse_csv_row(const char *line, bitmap_t row[MATRIX_SIZE]) {
+    const char *position = line;
 
     for (int col = 0; col < MATRIX_SIZE; col++) {
-        while (isspace((unsigned char)*position)) {
-            position++;
-        }
+        position = skip_space(position);
 
         errno = 0;
         char *end;
@@ -24,11 +29,7 @@ static bool parse_csv_row(char *line, bitmap_t row[MATRIX_SIZE]) {
             return false;
         }
         row[col] = (bitmap_t)value;
-        position = end;
-
-        while (isspace((unsigned char)*position)) {
-            position++;
-        }
+        position = skip_space(end);
         if (col < MATRIX_SIZE - 1) {
             if (*position != ',') {
                 return false;
@@ -37,10 +38,7 @@ static bool parse_csv_row(char *line, bitmap_t row[MATRIX_SIZE]) {
         }
     }
 
-    while (isspace((unsigned char)*position)) {
-        position++;
-    }
-    return *position == '\0';
+    return *skip_space(position) == '\0';
 }
 
 bool read_matrix_csv(const char *filename, matrix_t *const matrix) {
@@ -75,28 +73,21 @@ bool read_matrix_csv(const char *filename, matrix_t *const matrix) {
         valid = false;
     }
     if (valid) {
-        for (int row = 0; row < MATRIX_SIZE; row++) {
-            for (int col = 0; col < MATRIX_SIZE; col++) {
-                (*matrix)[row][col] = parsed[row][col];
-            }
-        }
+        memcpy(*matrix, parsed, sizeof(matrix_t));
     }
     return valid;
 }
 
 void print_matrix(matrix_t *const matrix) {
-    for (int i = 0; i < MATRIX_SIZE; i++) {
-        if (i % 3 == 0) {
-            printf(HORIZONTAL_LINE);
+    for (int row = 0; row < MATRIX_SIZE; row++) {
+        if (row % SQUARE_SIZE == 0) {
+            fputs(HORIZONTAL_LINE, stdout);
         }
-        for (int j = 0; j < MATRIX_SIZE; j++) {
-            if (j % 3 == 0) {
-                printf("|%u", (*matrix)[i][j]);
-            } else {
-                printf(" %u", (*matrix)[i][j]);
-            }
+        for (int col = 0; col < MATRIX_SIZE; col++) {
+            printf("%c%u", col % SQUARE_SIZE == 0 ? '|' : ' ',
+                   (unsigned)(*matrix)[row][col]);
         }
-        printf("|\n");
+        fputs("|\n", stdout);
     }
-    printf(HORIZONTAL_LINE);
+    fputs(HORIZONTAL_LINE, stdout);
 }

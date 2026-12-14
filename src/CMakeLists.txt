@@ -31,9 +31,14 @@ target_compile_options(sudoku PRIVATE
   $<$<C_COMPILER_ID:GNU,Clang,AppleClang>:-Wall -Wextra -Wpedantic>
 )
 
-target_link_libraries(sudoku PRIVATE m)
+set(DATA_DIR ${PROJECT_SOURCE_DIR}/../data)
+foreach(puzzle easy hard evil_1 evil_2)
+  add_test(NAME solve_${puzzle} COMMAND sudoku ${DATA_DIR}/${puzzle}.csv)
+endforeach()
 
-add_test(NAME bf_test COMMAND sudoku ../data/easy.csv)
+add_test(NAME no_solution COMMAND sudoku ${DATA_DIR}/bad_1.csv)
+add_test(NAME invalid_csv COMMAND sudoku ${DATA_DIR}/bad_2.csv)
+set_tests_properties(no_solution invalid_csv PROPERTIES WILL_FAIL TRUE)
 
 install(TARGETS sudoku
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
