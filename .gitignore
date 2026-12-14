@@ -80,3 +80,5 @@ docs/_build/
 # linter cache
 .mypy_cache
 .ruff_cache
+
+*.chat

@@ -2504,6 +2504,8 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pybind11" },
+    { name = "tornado", version = "6.5.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "tornado", version = "6.6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 
 [package.dev-dependencies]
@@ -2525,6 +2527,7 @@ requires-dist = [
     { name = "notebook", specifier = ">=7.6.6" },
     { name = "numpy", specifier = ">=2.2.6" },
     { name = "pybind11", specifier = ">=3.0.4" },
+    { name = "tornado", specifier = ">=6.5.10" },
 ]
 
 [package.metadata.requires-dev]
