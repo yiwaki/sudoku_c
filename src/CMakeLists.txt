@@ -9,7 +9,15 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
-project(sudoku VERSION 0.1.0 LANGUAGES C)
+# The version is defined only in pyproject.toml.
+set(PYPROJECT ${CMAKE_CURRENT_SOURCE_DIR}/../pyproject.toml)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PYPROJECT})
+file(STRINGS ${PYPROJECT} VERSION_LINE REGEX "^version = ")
+if(NOT VERSION_LINE MATCHES "\"([0-9]+(\\.[0-9]+)*)")
+  message(FATAL_ERROR "version not found in ${PYPROJECT}")
+endif()
+
+project(sudoku VERSION ${CMAKE_MATCH_1} LANGUAGES C)
 
 include(CTest)
 enable_testing()

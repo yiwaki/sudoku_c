@@ -4,6 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sudoku_c"
+# Single source of the version: setup.py and src/CMakeLists.txt read it from here.
 version = "0.1.0"
 description = "A lightning-fast Sudoku solver written in C"
 readme = "README.md"

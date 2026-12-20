@@ -1,11 +1,12 @@
 """Tests for the sudoku_c extension. Run from the repository root."""
 
 import re
+from importlib.metadata import version
 
 import numpy as np
 import pytest  # pyright: ignore[reportMissingImports]
 
-from sudoku_c import check, solve
+from sudoku_c import __version__, check, solve
 
 # Must match the message in src/bridge.cpp
 INVALID_INPUT = "Input array must be of type uint16(9,9)"
@@ -14,6 +15,11 @@ INVALID_INPUT = "Input array must be of type uint16(9,9)"
 def load(name: str, dtype: type = np.uint16) -> np.ndarray:
     """Load the puzzle data/<name>.csv as an array of the given dtype."""
     return np.loadtxt(f"data/{name}.csv", delimiter=",").astype(dtype)
+
+
+def test_version():
+    """The compiled-in version matches the package metadata."""
+    assert __version__ == version("sudoku_c")
 
 
 @pytest.mark.parametrize("name", ["easy", "hard", "evil_1", "evil_2"])

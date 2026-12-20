@@ -1,12 +1,22 @@
 """Build script for the sudoku_c extension module."""
 
 import platform
+import re
+from pathlib import Path
 
 import pybind11  # pyright: ignore[reportMissingImports]
 from setuptools import (  # pyright: ignore[reportMissingModuleSource]
     Extension,
     setup,
 )
+
+# The version is defined only in pyproject.toml. A regular expression is used
+# because tomllib is not available in Python 3.10.
+pyproject = Path(__file__).with_name("pyproject.toml").read_text(encoding="utf-8")
+match = re.search(r'^version = "([^"]+)"', pyproject, re.MULTILINE)
+if match is None:
+    raise RuntimeError("version not found in pyproject.toml")
+version = match.group(1)
 
 extra_args = []
 if platform.system() == "Windows":
@@ -31,6 +41,7 @@ ext_modules = [
             pybind11.get_include(),
             "src/include",
         ],
+        define_macros=[("SUDOKU_C_VERSION", version)],
         language="c++",
         extra_compile_args=extra_args,
     ),
