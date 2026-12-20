@@ -14,6 +14,12 @@ extern "C" {
 
 namespace py = pybind11;
 
+// SUDOKU_C_VERSION is passed unquoted by setup.py (from pyproject.toml), which
+// avoids compiler-specific quoting. Two steps are needed to expand the macro
+// before it is turned into a string.
+#define STRINGIFY(x) #x
+#define TO_STRING(x) STRINGIFY(x)
+
 // Error message for input of the wrong shape or with values above 9.
 static const char *const INVALID_INPUT =
     "Input array must be of type uint16(9,9)";
@@ -79,7 +85,7 @@ py::array_t<uint16_t> py_solve(py::array_t<uint16_t> input_matrix) {
 // Module definition; the name must match the extension name in setup.py.
 PYBIND11_MODULE(sudoku_c, m) {
     m.doc() = "Sudoku solver C extension";
-    m.attr("__version__") = "0.1.0";
+    m.attr("__version__") = TO_STRING(SUDOKU_C_VERSION);
     m.def("check", &py_check, "Check if the result is valid");
     m.def("solve", &py_solve, "Solve the sudoku puzzle");
 }

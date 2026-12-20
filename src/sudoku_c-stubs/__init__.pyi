@@ -3,7 +3,7 @@
 import numpy as np
 import numpy.typing as npt
 
-__version__ = "0.1.0"
+__version__: str
 
 def check(x: npt.NDArray[np.uint16]) -> bool:
     """Return True if ``x`` is a completely and correctly filled grid.
