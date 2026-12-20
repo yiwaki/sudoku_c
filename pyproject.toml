@@ -30,17 +30,19 @@ Issues = "https://github.com/yiwaki/sudoku_c/issues"
 
 [dependency-groups]
 dev = [
+    # The notebook tools are limited to Python 3.11.5+, because security fixes of
+    # their dependencies (tornado, soupsieve) are not available for 3.10.
     "build>=1.2.2.post1",
-    "ipykernel>=7.3.0",
-    "jupyterlab-code-formatter>=3.1.0",
-    "jupyterlab-language-pack-ja-jp>=4.5.post3",
-    "nbstripout>=0.9.2",
-    "notebook>=7.6.6",
+    "ipykernel>=7.3.0; python_full_version >= '3.11.5'",
+    "jupyterlab-code-formatter>=3.1.0; python_full_version >= '3.11.5'",
+    "jupyterlab-language-pack-ja-jp>=4.5.post3; python_full_version >= '3.11.5'",
+    "nbstripout>=0.9.2; python_full_version >= '3.11.5'",
+    "notebook>=7.6.6; python_full_version >= '3.11.5'",
     "pybind11>=3.0.4",
     "pytest>=9.0.3",
     "ruff>=0.11.7",
     "setuptools>=80.0.1",
-    "tornado>=6.5.10",
+    "tornado>=6.6.1; python_full_version >= '3.11.5'",
     "types-setuptools>=80.0.0.20250429",
     "wheel>=0.45.1",
 ]
