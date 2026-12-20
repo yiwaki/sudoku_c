@@ -5,7 +5,6 @@ import platform
 import pybind11  # pyright: ignore[reportMissingImports]
 from setuptools import (  # pyright: ignore[reportMissingModuleSource]
     Extension,
-    find_packages,
     setup,
 )
 
@@ -38,13 +37,13 @@ ext_modules = [
 ]
 
 setup(
-    name="sudoku_c",
-    version="0.1.0",
-    packages=find_packages(where="src"),
+    # The extension is a top-level module, so its type stubs are shipped as a
+    # separate stub-only package (PEP 561). Other metadata is in pyproject.toml.
+    packages=["sudoku_c-stubs"],
     package_dir={"": "src"},
     ext_modules=ext_modules,
     package_data={
-        "sudoku_c": ["*.pyi", "py.typed"],
+        "sudoku_c-stubs": ["*.pyi"],
     },
     zip_safe=False,
 )

@@ -4,6 +4,28 @@ Python module to solve Sudoku puzzle written in C.
 
 For more information on Sudoku, see [Wikipedia](https://en.wikipedia.org/wiki/Sudoku).
 
+## Install
+
+```
+pip install sudoku_c
+```
+
+## Usage
+
+```python
+import numpy as np
+
+from sudoku_c import check, solve
+
+# 9x9 digits, 0 = blank
+x = np.loadtxt("puzzle.csv", delimiter=",").astype(np.uint16)
+
+y = solve(x)  # raises RuntimeError if there is no solution
+assert check(y)
+```
+
+# Development
+
 ## Install make command
 
 - For Windows:
