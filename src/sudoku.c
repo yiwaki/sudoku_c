@@ -1,3 +1,9 @@
+// Sudoku solver: depth-first search with constraint propagation.
+//
+// Each cell is a bitmap of its remaining candidates. Placing a digit removes it
+// from all peers (the other cells in the same row, column and square), and a
+// branch is abandoned as soon as a contradiction appears.
+
 #include "sudoku.h"
 
 #include <string.h>
@@ -10,6 +16,8 @@ bool check(matrix_t *const x) {
     memcpy(work, *x, sizeof(matrix_t));
     int_to_bitmap(&work);
 
+    // Every cell must be filled. Blank and out-of-range cells were converted
+    // to FULL_BIT and fail here.
     for (int row = 0; row < MATRIX_SIZE; row++) {
         for (int col = 0; col < MATRIX_SIZE; col++) {
             if (!is_single_bit(work[row][col])) {
@@ -18,6 +26,7 @@ bool check(matrix_t *const x) {
         }
     }
 
+    // Nine single-bit cells cover all nine digits only without duplicates.
     for (block_t type = ROW; type < BLOCK_TYPE_CNT; type++) {
         for (int block_no = 0; block_no < MATRIX_SIZE; block_no++) {
             if (block_union(&work, type, block_no) != FULL_BIT) {
@@ -30,6 +39,7 @@ bool check(matrix_t *const x) {
 }
 
 // Every block containing `addr` must still be able to hold all nine digits.
+// Returns false when some digit has no possible cell left in one of them.
 static bool blocks_complete_at(matrix_t *const x, address_t addr) {
     for (block_t type = ROW; type < BLOCK_TYPE_CNT; type++) {
         if (block_union(x, type, addr_to_block_no(type, addr)) != FULL_BIT) {
@@ -40,7 +50,9 @@ static bool blocks_complete_at(matrix_t *const x, address_t addr) {
 }
 
 // Fix `bit` at `pivot` and remove it from every peer cell.
-// Returns false when this leads to a contradiction.
+// Returns false when this leads to a contradiction; `x` is then left partially
+// updated. Only the blocks of `pivot` are checked for completeness, so a
+// contradiction elsewhere may go unnoticed until a later placement.
 static bool place(matrix_t *const x, address_t pivot, bitmap_t bit) {
     (*x)[pivot.row][pivot.col] = bit;
 
@@ -52,6 +64,7 @@ static bool place(matrix_t *const x, address_t pivot, bitmap_t bit) {
                     continue;
                 }
                 (*x)[row][col] &= (bitmap_t)~bit;
+                // A peer without candidates can never be filled.
                 if ((*x)[row][col] == 0) {
                     return false;
                 }
@@ -63,8 +76,10 @@ static bool place(matrix_t *const x, address_t pivot, bitmap_t bit) {
 }
 
 // Depth-first search over cells in order, trying candidates from the lowest
-// digit. On success the solved bitmap matrix is written to `y`.
+// digit. Given cells have a single candidate and need no special treatment.
+// On success the solved bitmap matrix is written to `y`.
 static bool search(matrix_t *const x, int cell_no, matrix_t *const y) {
+    // All cells have been placed without contradiction.
     if (cell_no >= CELL_CNT) {
         memcpy(y, x, sizeof(matrix_t));
         return true;
@@ -74,9 +89,11 @@ static bool search(matrix_t *const x, int cell_no, matrix_t *const y) {
     bitmap_t candidates = (*x)[addr.row][addr.col];
 
     while (candidates) {
+        // Take the next candidate out of the set.
         bitmap_t bit = lowest_bit(candidates);
         candidates &= (bitmap_t)~bit;
 
+        // Work on a copy so that backtracking needs no undo step.
         matrix_t next;
         memcpy(next, *x, sizeof(matrix_t));
         if (place(&next, addr, bit) && search(&next, cell_no + 1, y)) {
@@ -84,6 +101,7 @@ static bool search(matrix_t *const x, int cell_no, matrix_t *const y) {
         }
     }
 
+    // No candidate works: an earlier placement must be wrong.
     return false;
 }
 
@@ -92,6 +110,7 @@ bool solve(matrix_t *const x, matrix_t *const y) {
     memcpy(work, *x, sizeof(matrix_t));
     int_to_bitmap(&work);
 
+    // `y` receives bitmaps and is converted back to digits below.
     if (!search(&work, 0, y)) {
         return false;
     }

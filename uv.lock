@@ -2494,48 +2494,46 @@ name = "sudoku-c"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "build" },
     { name = "ipykernel", version = "7.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "ipykernel", version = "7.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "jupyterlab-code-formatter" },
     { name = "jupyterlab-language-pack-ja-jp" },
     { name = "nbstripout" },
     { name = "notebook" },
-    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pybind11" },
-    { name = "tornado", version = "6.5.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "tornado", version = "6.6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "build" },
     { name = "pytest" },
     { name = "ruff" },
     { name = "setuptools" },
+    { name = "tornado", version = "6.5.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "tornado", version = "6.6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "types-setuptools" },
     { name = "wheel" },
 ]
 
 [package.metadata]
-requires-dist = [
+requires-dist = [{ name = "numpy", specifier = ">=2.2.6" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "build", specifier = ">=1.2.2.post1" },
     { name = "ipykernel", specifier = ">=7.3.0" },
     { name = "jupyterlab-code-formatter", specifier = ">=3.1.0" },
     { name = "jupyterlab-language-pack-ja-jp", specifier = ">=4.5.post3" },
     { name = "nbstripout", specifier = ">=0.9.2" },
     { name = "notebook", specifier = ">=7.6.6" },
-    { name = "numpy", specifier = ">=2.2.6" },
     { name = "pybind11", specifier = ">=3.0.4" },
-    { name = "tornado", specifier = ">=6.5.10" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "build", specifier = ">=1.2.2.post1" },
     { name = "pytest", specifier = ">=9.0.3" },
     { name = "ruff", specifier = ">=0.11.7" },
     { name = "setuptools", specifier = ">=80.0.1" },
+    { name = "tornado", specifier = ">=6.5.10" },
     { name = "types-setuptools", specifier = ">=80.0.0.20250429" },
     { name = "wheel", specifier = ">=0.45.1" },
 ]

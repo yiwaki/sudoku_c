@@ -81,6 +81,8 @@ line-ending = "auto"
 
 [lint.isort]
 # isort の設定
+# The module is a compiled extension, so ruff cannot detect it by itself
+known-first-party = ["sudoku_c"]
 known-third-party = ["fastapi", "pydantic", "starlette"]
 
 [lint.pyupgrade]
