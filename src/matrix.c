@@ -1,3 +1,5 @@
+// Grid geometry and conversion between digits and candidate bitmaps.
+
 #include "matrix.h"
 
 // Matrix of                     Block No. of each block type
@@ -28,6 +30,7 @@ int addr_to_block_no(block_t block_type, address_t addr) {
     case COLUMN:
         return addr.col;
     case SQUARE:
+        // Integer division first rounds the row down to its band of squares.
         return addr.row / SQUARE_SIZE * SQUARE_SIZE + addr.col / SQUARE_SIZE;
     default:
         return -1;
@@ -41,6 +44,7 @@ range_t block_range(block_t block_type, int block_no) {
     case COLUMN:
         return (range_t){0, MATRIX_SIZE, block_no, block_no + 1};
     case SQUARE: {
+        // Top-left cell of the square.
         int row = block_no / SQUARE_SIZE * SQUARE_SIZE;
         int col = block_no % SQUARE_SIZE * SQUARE_SIZE;
         return (range_t){row, row + SQUARE_SIZE, col, col + SQUARE_SIZE};

@@ -1,3 +1,5 @@
+"""Build script for the sudoku_c extension module."""
+
 import platform
 
 import pybind11  # pyright: ignore[reportMissingImports]
@@ -9,13 +11,14 @@ from setuptools import (  # pyright: ignore[reportMissingModuleSource]
 
 extra_args = []
 if platform.system() == "Windows":
-    # MSVC用の設定
+    # MSVC: silence code page warning C4819, optimize, read sources as UTF-8
     extra_args += ["/wd4819", "/O2", "/utf-8"]
 else:
-    # Mac/Linux (GCC/Clang) 用の設定
+    # macOS/Linux (GCC/Clang)
     extra_args += ["-O3"]
 
-# すべてのCファイルをコンパイル対象に含める
+# Solver sources plus the Python binding. main.c and io.c belong only to the
+# command-line program, which is built with CMake.
 ext_modules = [
     Extension(
         "sudoku_c",
