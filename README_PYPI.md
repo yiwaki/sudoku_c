@@ -6,10 +6,13 @@
 
 A lightning-fast Sudoku solver written in C, with a simple NumPy interface.
 
-- **Fast**: the solver is written in plain C and compiled into a Python extension.
-- **Simple**: two functions, `solve()` and `check()`, that take and return NumPy arrays.
+- **Fast**: the solver is written in plain C and compiled into a Python
+  extension.
+- **Simple**: two functions, `solve()` and `check()`, that take and return
+  NumPy arrays.
 - **Typed**: type stubs are included, so editors and type checkers know the API.
-- **Prebuilt wheels** for Windows (x64), macOS (Intel and Apple silicon) and Linux (x86_64 and aarch64).
+- **Prebuilt wheels** for Windows (x64), macOS (Intel and Apple silicon) and
+  Linux (x86_64 and aarch64).
 
 ## Installation
 
@@ -62,7 +65,8 @@ Output:
 True
 ```
 
-A puzzle can also be loaded from a CSV file of 9 rows of 9 comma-separated digits:
+A puzzle can also be loaded from a CSV file of 9 rows of 9 comma-separated
+digits:
 
 ```python
 puzzle = np.loadtxt("puzzle.csv", delimiter=",").astype(np.uint16)
@@ -72,16 +76,21 @@ puzzle = np.loadtxt("puzzle.csv", delimiter=",").astype(np.uint16)
 
 ### `solve(x) -> numpy.ndarray`
 
-Solves the puzzle `x` and returns the filled grid as a new `uint16` array of shape (9, 9).
+Solves the puzzle `x` and returns the filled grid as a new `uint16` array of
+shape (9, 9).
 
-- `x` is a 9x9 array of digits 0-9, where 0 means a blank cell. Other integer dtypes are converted to `uint16`.
+- `x` is a 9x9 array of digits 0-9, where 0 means a blank cell. Other integer
+  dtypes are converted to `uint16`.
 - `x` itself is not modified.
 - If the puzzle has more than one solution, the first one found is returned.
-- Raises `RuntimeError` if the shape is not (9, 9), a value is above 9, or the puzzle has no solution.
+- Raises `RuntimeError` if the shape is not (9, 9), a value is above 9, or the
+  puzzle has no solution.
 
 ### `check(x) -> bool`
 
-Returns `True` if `x` is a completely and correctly filled grid: every row, column and 3x3 box contains the digits 1-9 exactly once. A grid that still has blanks returns `False`.
+Returns `True` if `x` is a completely and correctly filled grid: every row,
+column and 3x3 box contains the digits 1-9 exactly once. A grid that still has
+blanks returns `False`.
 
 - Raises `RuntimeError` if the shape is not (9, 9) or a value is above 9.
 
