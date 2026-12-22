@@ -30,7 +30,8 @@ assert check(y)
 
 - For Windows:
 
-Download the installation kit for your Windows from [here](http://gnuwin32.sourceforge.net/packages/make.htm) and run it.
+Download the installation kit for your Windows from
+[here](http://gnuwin32.sourceforge.net/packages/make.htm) and run it.
 
 - For macOS:
 
@@ -55,7 +56,8 @@ sudo yum install -y make
 - For Windows:
 
 ```
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+powershell -ExecutionPolicy ByPass `
+    -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
 - For macOS, linux, or another Unix-like OS:
@@ -80,7 +82,8 @@ xcode-select --install
 
 - For linux, or another Unix-like OS:
 
-Install C compiler according to the installation instructions for your Linux distribution.
+Install C compiler according to the installation instructions for your Linux
+distribution.
 
 - Ubuntu:
 

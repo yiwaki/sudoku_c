@@ -82,3 +82,4 @@ docs/_build/
 .ruff_cache
 
 *.chat
+.clangd
