@@ -100,10 +100,10 @@ The version of the package, as a string.
 
 ## Links
 
-- Source code: https://github.com/yiwaki/sudoku_c
-- Issue tracker: https://github.com/yiwaki/sudoku_c/issues
-- Sample puzzles: https://github.com/yiwaki/sudoku_c/tree/master/data
-- About Sudoku: https://en.wikipedia.org/wiki/Sudoku
+- Source code: <https://github.com/yiwaki/sudoku_c>
+- Issue tracker: <https://github.com/yiwaki/sudoku_c/issues>
+- Sample puzzles: <https://github.com/yiwaki/sudoku_c/tree/master/data>
+- About Sudoku: <https://en.wikipedia.org/wiki/Sudoku>
 
 ## License
 
